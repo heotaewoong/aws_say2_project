@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soo-Pul 폐질환 진단 보조</title>
+<meta name="description" content="흉부 X선, 혈액검사, 진료기록을 함께 읽어 희귀 폐질환을 놓치지 않게 돕는 진단 보조 시스템">
+<meta property="og:title" content="Soo-Pul 폐질환 진단 보조"><meta property="og:description" content="흉부 X선, 혈액검사, 진료기록을 함께 읽어 희귀 폐질환을 놓치지 않게 돕는 진단 보조 시스템"><meta property="og:type" content="website"><meta property="og:url" content="https://portfolio-kappa-two-cwjjr0t5rs.vercel.app/soopul/"><meta property="og:image" content="https://portfolio-kappa-two-cwjjr0t5rs.vercel.app/soopul/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%2304110c'/%3E%3Cpath d='M15 5v8M15 13c-2 3-4 3-5 6M15 13c2 3 4 3 5 6' stroke='%23a9c7b8' stroke-width='2' fill='none'/%3E%3Ccircle cx='9' cy='21' r='3' fill='%23ff9385'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23ff9385'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#04110c;--deep:#071a13;--pan:#0b241a;--line:#1d4634;--ink:#eef8f2;--mut:#a9c7b8;--pink:#ff9385;--leaf:#6fd0a6;--mist:#e6efe9;--dark:#0b2419;--dmut:#446052}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,.num{font-family:Hahmlet,"Noto Serif KR",serif;font-weight:600;letter-spacing:-.035em;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,min(6.3vw,11.5vh),92px)}h2{font-size:clamp(30px,min(4.5vw,9vh),64px)}h3{font-size:21px;line-height:1.4;margin:0 0 6px;letter-spacing:-.01em}p{margin:0 0 14px;max-width:38em}
+a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+.in{max-width:1320px;margin:auto;padding-inline:max(4.5vw,20px)}.lead{font-size:clamp(18px,1.45vw,21px);color:var(--mut);margin-top:22px}.src{font-size:14.5px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--pink);color:#2b0a05;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}.btn:hover{background:#ffb0a5}.btn:active{transform:scale(.97)}.btn.sub{background:rgb(4 17 12/.5);color:var(--ink);box-shadow:inset 0 0 0 1.5px #3e7a61}.btn.sub:hover{background:#12382a}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;background:radial-gradient(60% 60% at 65% 45%,#0e3325,#04110c)}
+main,footer{position:relative;z-index:1}
+/* 머리 */
+.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}.top.on{background:rgb(4 17 12/.96)}.top .in{display:flex;align-items:center;gap:26px;min-height:70px;max-width:1500px}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font:600 23px Hahmlet,serif;text-decoration:none;flex:none}.top nav{display:flex;gap:2px;margin-left:auto}.top nav a{padding:10px 13px;text-decoration:none;font-size:16px;color:var(--mut);border-radius:8px;white-space:nowrap}.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}.top nav a[aria-current]{box-shadow:inset 0 -2px var(--pink);border-radius:0}
+.top .btn{min-height:44px;padding:0 20px;font-size:16px;flex:none}.menu{display:none}
+.bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--pink);transform-origin:0 0;transform:scaleX(0)}
+@media(max-width:1040px){.menu{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:none;border:0;margin-left:auto;font-weight:600}.top nav{position:absolute;inset:70px 0 auto;background:var(--deep);flex-direction:column;padding:8px 20px 18px;display:none}.top nav.open{display:flex}.top nav a{padding:13px 4px;font-size:18px;border-bottom:1px solid var(--line)}.top .in{gap:8px}}
+@media(max-width:420px){.top .btn{padding:0 15px;font-size:15px}.menu{padding:0 8px}}
+/* 장면 */
+.sc{min-height:100vh;display:flex;align-items:center;position:relative}.sc .in{width:100%}.half{max-width:min(560px,42%)}
+.hero{min-height:100vh;min-height:100svh}.hero .half{max-width:min(720px,54%)}.hero .lead{max-width:27em}.hint{position:absolute;left:max(4.5vw,20px,calc(50vw - 660px + 4.5vw));bottom:22px;color:var(--mut);font-size:15px}.hint::after{content:"";display:block;width:1.5px;height:34px;margin:8px 0 0;background:linear-gradient(var(--pink),transparent);animation:dr 2s infinite}@keyframes dr{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}100%{opacity:0}}
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.ln>span{display:block}
+.num{font-size:clamp(96px,min(19vw,36vh),290px);line-height:.95;letter-spacing:-.06em;color:var(--pink)}.num small{font-size:.28em;letter-spacing:-.02em;margin-left:.1em;color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.trio{align-items:stretch}.trio .in{display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;padding-block:104px 44px}.trio h2,.trio .lead{text-align:center;margin-inline:auto}.trio .lead{margin-top:14px}.cols p{font-size:17px;color:var(--mut);margin:0}.cols div{text-align:center}.cols p{margin-inline:auto;max-width:21em}.cols b.cd{display:inline-block;color:var(--pink);margin-bottom:4px}
+.sum{display:flex;gap:30px;margin-top:34px}.sum div{font-size:16px;color:var(--mut);line-height:1.45}.sum b{display:block;font:600 46px/1.15 Hahmlet,serif;color:var(--ink);letter-spacing:-.03em}.sum .h b{color:var(--pink)}
+/* 환자 여정 */
+.walk{position:relative}.stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}.walk>i{display:block;height:80vh}
+.stick::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(4 17 12/.96) 26%,rgb(4 17 12/.75) 40%,transparent 54%)}.wg{display:grid;gap:28px;max-width:min(530px,42vw)}.steps{position:relative;height:540px}.st{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1),visibility .45s;opacity:0;transform:translateY(34px);visibility:hidden}.st.on{opacity:1;transform:none;visibility:visible}.st.up{transform:translateY(-34px)}.st h2{font-size:clamp(32px,3.7vw,54px)}
+.card{background:rgb(8 30 21/.92);border:1px solid var(--line);border-radius:20px;padding:26px 28px;font-size:17px}.card p:last-child,.card ul{margin-bottom:0}.card mark{background:rgb(255 147 133/.28);color:#ffd9d3;padding:1px 4px;border-radius:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:2px 12px;margin:0 0 15px}.row b{text-align:right;font-variant-numeric:tabular-nums}.row i{grid-column:1/-1;height:8px;border-radius:9px;background:#163d2d;overflow:hidden}.row i::after{content:"";display:block;height:100%;width:var(--w);background:var(--leaf);border-radius:9px;transform:scaleX(0);transform-origin:0 0;transition:transform 1s .25s cubic-bezier(.2,.7,.2,1)}.st.on .row i::after,.in-view .row i::after{transform:none}.row.h i::after{background:var(--pink)}
+.dots{display:flex;gap:6px;position:absolute;left:max(4.5vw,20px,calc(50vw - 660px + 4.5vw));bottom:34px;z-index:2}.dots button{border:0;background:none;padding:18px 3px;cursor:pointer}.dots button::before{content:"";display:block;width:38px;height:4px;border-radius:9px;background:#2a5a45;transition:background .3s}.dots button[aria-current]::before{background:var(--pink)}
+.who{position:absolute;top:92px;left:0;right:0;font-size:16px;color:var(--mut)}.who b{color:var(--ink)}
+/* 직접 해보기 */
+.lab{min-height:100vh;padding-block:104px 60px;pointer-events:none}.lab .in>*{pointer-events:auto}.lab .in{display:grid;grid-template-columns:minmax(0,min(560px,47vw)) minmax(0,1fr);gap:20px 40px;width:100%}.lab h2{font-size:clamp(30px,3.5vw,50px)}.spin{position:relative;min-height:430px;cursor:grab;touch-action:pan-y;display:flex;align-items:flex-end;justify-content:center}.spin:active{cursor:grabbing}.spin p{font-size:15px;color:var(--mut);margin:0;text-align:center}
+.pre{display:flex;flex-wrap:wrap;gap:4px 18px;margin:16px 0 12px;align-items:center}.pre button{background:none;border:0;padding:9px 0;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:6px;cursor:pointer;font-size:16px}
+.grp{display:grid;grid-template-columns:2.5em minmax(0,1fr);gap:8px;margin-bottom:11px}.grp b{font-size:15px;color:var(--mut);font-weight:600;line-height:42px}.grp>div{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid #2f6a51;background:rgb(6 24 17/.88);cursor:pointer;font-size:15.5px;transition:background .2s,transform .15s}.chip:hover{border-color:var(--leaf)}.chip:active{transform:scale(.95)}.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#2b0a05;font-weight:700}
+.res{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:26px;align-items:start}.res h3{font-size:19px}.res small{font-size:14.5px;color:var(--mut);display:block}.res .row{margin:0}.res .row span{font-weight:600;font-size:17px;line-height:1.35}
+#tag{position:fixed;z-index:5;left:0;top:0;background:#fff;color:#10221a;font-weight:700;font-size:16px;line-height:1.3;border-radius:10px;padding:8px 13px;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
+/* 밝은 구역 */
+.lite{background:var(--mist);color:var(--dark);position:relative}.lite .lead,.lite .src{color:var(--dmut)}.band{padding-block:clamp(84px,11vw,168px)}.drk{background:var(--deep)}
+.round{border-radius:clamp(28px,5vw,64px) clamp(28px,5vw,64px) 0 0}
+.show{perspective:1800px;margin-top:clamp(40px,6vw,80px);position:relative;height:clamp(300px,56vw,760px)}.show figure{margin:0;position:absolute;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 90px -30px rgb(6 40 26/.5),0 0 0 1px rgb(6 40 26/.1)}.show img{display:block;width:100%;height:auto}
+.f1{width:74%;left:0;top:0}.f2{width:56%;right:0;top:34%}.rep{width:29%;min-width:290px;left:5%;bottom:-2%;padding:24px 26px;color:#10221a;font-size:15.5px;line-height:1.55}.rep h3{font:600 23px Hahmlet,serif;padding-bottom:10px;border-bottom:2px solid #10221a;margin-bottom:12px}.rep b{color:#a8362b}.rep ul{margin:4px 0 0;padding-left:1.1em}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:clamp(44px,6vw,84px)}.caps p{margin:0;color:var(--dmut);font-size:17px}
+/* 성능 */
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:50px 90px;align-items:center}.ev .num{font-size:clamp(96px,14vw,220px)}.ev+.ev{margin-top:clamp(90px,11vw,170px)}
+.ring{position:relative;max-width:520px;margin:auto}.ring svg{display:block;width:100%}.two{display:flex;gap:44px;margin-top:26px}.two b{display:block;white-space:nowrap;font:600 50px/1.1 Hahmlet,serif;letter-spacing:-.03em}.two span{color:var(--mut);font-size:16px}
+/* 기술 */
+.iso{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:30px}.stg{height:740px;perspective:1900px;position:relative}.stg .w{position:absolute;left:50%;top:53%;transform-style:preserve-3d;transform:rotateX(57deg) rotateZ(-40deg)}
+.pl{position:absolute;width:390px;height:390px;left:-195px;top:-195px;border:1px solid #377a5d;background:rgb(12 46 33/.93);border-radius:26px;cursor:pointer;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:translateZ(var(--z,0px));transition:background .3s,border-color .3s;text-align:left;color:var(--ink)}.pl span{border:1px solid #377a5d;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;text-align:center;line-height:1.25;padding:6px;background:#103a2a}.pl:hover{border-color:var(--leaf)}.pl[aria-pressed=true]{background:rgb(112 48 40/.95);border-color:var(--pink)}.pl[aria-pressed=true] span{border-color:#d9786b;background:#8c4137}
+.lys button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:20px 0;cursor:pointer}.lys b{font:600 27px/1.3 Hahmlet,serif;transition:color .3s}.lys button[aria-pressed=true] b{color:var(--pink)}.lys p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s;margin:0;color:var(--mut)}.lys p span{overflow:hidden}.lys button[aria-pressed=true] p{grid-template-rows:1fr}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 70px;margin-top:40px}.why div{border-top:1px solid var(--line);padding:22px 0}.why p{color:var(--mut);margin:0;font-size:17px}
+/* 계획 */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:50px;position:relative}.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#1f6b4d;transform:scaleX(var(--p,1));transform-origin:0 0}.road div{padding:40px 34px 0 0;position:relative}.road div::before{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:#d4503f;border:4px solid var(--mist)}.road h3{font:600 28px Hahmlet,serif}.road p,.ch p{color:var(--dmut);font-size:17px;margin:0}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin-top:44px}.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px 90px}.ans ul{list-style:none;margin:0;padding:0}.ans li{padding:20px 0;border-top:1px solid #b9cdc2;font-size:17px;color:var(--dmut)}.ans li b{display:block;color:var(--dark);font-size:20px}
+/* 질문 */
+.find{width:100%;min-height:58px;border-radius:16px;border:1px solid #2f6a51;background:var(--pan);padding:0 20px;margin:34px 0 14px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#ql details{border-top:1px solid var(--line)}#ql summary{cursor:pointer;padding:21px 44px 21px 0;font-weight:600;font-size:20px;list-style:none;position:relative}#ql summary::-webkit-details-marker{display:none}#ql summary::after{content:"";position:absolute;right:8px;top:31px;width:10px;height:10px;border:solid var(--pink);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}#ql details[open] summary::after{transform:rotate(225deg)}#ql p{color:var(--mut);padding-bottom:10px;max-width:46em}
+.qg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:30px 80px;align-items:start}.qg>div:first-child{position:sticky;top:110px}
+/* 팀 */
+.ppl{margin-top:50px}.ppl div{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1.5fr);gap:6px 30px;border-top:1px solid #b9cdc2;padding:24px 0;align-items:baseline;transition:padding .3s}.ppl div:hover{padding-left:16px}.ppl h3{font:600 clamp(28px,3.2vw,44px)/1.15 Hahmlet,serif;margin:0}.ppl p{margin:0;color:var(--dmut);font-size:17px}
+.end{min-height:92vh;text-align:center}.end h2{margin-inline:auto}.end .btns{justify-content:center}
+footer{background:var(--bg);color:var(--mut);font-size:15px;border-top:1px solid var(--line)}footer .in{padding-block:36px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px 60px}footer p{margin:0}footer b{color:var(--ink)}
+@media(max-width:900px){
+body{font-size:17px}.half,.hero .half{max-width:none}.sc{align-items:flex-end;padding-bottom:84px}.sc .half{padding-top:54vh}.hero{padding-bottom:104px}.sc .half::before,.st::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:74vh;background:linear-gradient(transparent,rgb(4 17 12/.93) 34%)}.hint{bottom:12px}
+.cols{grid-template-columns:minmax(0,1fr);gap:16px}.cols div{text-align:left}.cols p,.cols p{max-width:none;margin:0}.trio{padding-bottom:0}.trio .in{padding-block:92px 40px}.trio .cols{margin-top:46vh}.sum{gap:22px}.sum b{font-size:38px}
+.stick{align-items:flex-end}.stick::before{display:none}.wg{max-width:none}.steps{height:calc(100vh - 150px);margin-bottom:76px}.st{justify-content:flex-end}.st::before{inset:auto -20px -90px;height:80vh}.st .wg{gap:14px}.st .lead{font-size:16.5px;line-height:1.6;margin-top:10px}.card{padding:18px 20px;font-size:16px}.two{gap:24px}.two b{font-size:38px}.who{top:70px;background:var(--bg);padding-block:8px;z-index:2;font-size:15px}.dots{bottom:14px}.dots button::before{width:32px}
+.lab .in{grid-template-columns:minmax(0,1fr)}.spin{order:-1;min-height:48vh}.lab{padding-top:72px}.lab .pk{background:linear-gradient(transparent,rgb(4 17 12/.94) 60px);margin-inline:-20px;padding:40px 20px 0}.res{grid-template-columns:minmax(0,1fr);gap:18px;background:rgb(4 17 12/.94);margin:-20px -20px 0;padding:10px 20px}
+.show{height:auto;perspective:none;display:grid;gap:18px}.show figure{position:static;width:100%!important}.caps,.ev,.iso,.why,.ch,.ans,.qg,.road,footer .in{grid-template-columns:minmax(0,1fr)}.caps,.ch{gap:26px}.qg>div:first-child{position:static}
+.stg{height:470px;overflow:hidden}.stg .w{scale:.62}.road::before{right:auto;bottom:0;top:6px;height:auto;width:3px;left:9px;transform:scaleY(var(--p,1))}.road div{padding:0 0 34px 44px}.ppl div{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:700px){.hint{display:none}.btns{margin-top:22px}.lead{margin-top:14px}.hero{padding-top:70px}.sum{margin-top:18px}}@media(max-height:660px) and (min-width:901px){.steps{height:calc(100vh - 150px);margin-top:50px}.st .wg{zoom:.74}.dots{bottom:4px}.who{display:none}.trio .lead{display:none}.sc .in{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="tag" aria-hidden="true"></div>
+<header class="top"><div class="in"><a class="logo" href="#home"><svg width="32" height="32" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2v10M15 12c-2 3-5 3-6 7M15 12c2 3 5 3 6 7M9 19l-4 5M9 19l2 7M21 19l4 5M21 19l-2 7" fill="none" stroke="#a9c7b8" stroke-width="2" stroke-linecap="round"/><g fill="#ff9385"><circle cx="5" cy="24" r="3"/><circle cx="11" cy="26" r="2.6"/><circle cx="25" cy="24" r="3"/><circle cx="19" cy="26" r="2.6"/></g></svg>Soo-Pul</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav" aria-label="주 메뉴"><a href="#how">작동 원리</a><a href="#try">직접 해보기</a><a href="#product">화면</a><a href="#evidence">성능</a><a href="#tech">기술</a><a href="#plan">계획</a><a href="#qna">질문</a><a href="#team">팀</a></nav>
+<a class="btn" href="https://d300v14l8u0wx7.cloudfront.net/?demo=1" target="_blank" rel="noopener">라이브 데모</a></div><div class="bar"></div></header>
+<main>
+<section class="sc hero" id="home" data-k="hero"><div class="in"><div class="half">
+<h1><span class="ln"><span>흔한 기침 뒤의</span></span><span class="ln"><span>희귀 폐질환을</span></span><span class="ln"><span>놓치지 않게</span></span></h1>
+<p class="lead">Soo-Pul은 흉부 X선, 혈액검사, 진료기록을 한 번에 읽고 의사에게 의심할 질환과 다음 검사를 제안하는 진단 보조 시스템입니다.</p>
+<div class="btns"><a class="btn" href="#try">소견 눌러 보기</a><a class="btn sub" href="#how">환자 한 명 따라가기</a></div></div></div><div class="hint">아래로 내리면 폐 안으로 들어갑니다</div></section>
+
+<section class="sc" data-k="dive"><div class="in"><div class="half"><p class="num"><span data-n="9.2" data-d="1">9.2</span><small>년</small></p>
+<h2>병명을 알기까지 걸린 시간</h2><p class="lead">희귀 폐질환은 기침과 숨참으로 시작합니다. 흔한 병처럼 보여서 여러 병원을 돌고 나서야 이름을 찾습니다.</p>
+<p class="src">2025년 국가 진단지원을 받은 희귀질환 환자 평균. <a href="https://www.kdca.go.kr/bbs/kdca/42/310607/artclView.do" target="_blank" rel="noopener">질병관리청 2026-03-31</a></p></div></div></section>
+
+<section class="sc trio" data-k="three"><div class="in"><div><h2>의원에 이미 있는 세 가지면 됩니다</h2><p class="lead">CT가 없어도 됩니다. 서로 다른 세 자료를 국제 표준 증상 코드 하나로 바꿔 함께 읽습니다.</p></div>
+<div class="cols"><div><h3>진료기록</h3><p><b class="cd">"계단만 올라가도 숨이 차요"</b><br>한국어 문장에서 있는 증상과 없는 증상을 나눠 뽑습니다.</p></div><div><h3>흉부 X선</h3><p><b class="cd">14개 소견을 따로 판정</b><br>어디를 보고 판단했는지 열지도로 함께 보여 줍니다.</p></div><div><h3>혈액검사</h3><p><b class="cd">145개 항목의 기준 범위</b><br>벗어난 수치를 찾아 증상 코드로 바꿉니다.</p></div></div></div></section>
+
+<section class="sc" data-k="disc"><div class="in"><div class="half"><p class="num" style="font-size:clamp(100px,14.5vw,220px);white-space:nowrap"><span data-n="427" data-d="0">427</span><small>종</small></p><h2>의심 목록을 한눈에</h2><p class="lead">점 무리 하나가 질환 하나입니다. 흔한 병은 순위로, 희귀한 병은 따로 의심 목록으로 보여 줘서 드문 병이 흔한 병에 묻히지 않습니다.</p>
+<div class="sum"><div><b>53</b>일반 폐질환</div><div><b>51</b>관련 질환</div><div class="h"><b>323</b>희귀 폐질환</div></div></div></div></section>
+
+<section class="walk" id="how"><div class="stick"><div class="in who"><b>35세 여성.</b> 석 달째 운동할 때 숨이 차고, 2년 사이 기흉이 두 번 왔습니다. (가상 환자)</div>
+<div class="in" style="width:100%"><div class="steps" id="steps"></div></div><div class="dots" id="dots" role="group" aria-label="단계"></div></div><i data-k="s0"></i><i data-k="s1"></i><i data-k="s2"></i><i data-k="s3"></i><i data-k="s4"></i><i data-k="s5"></i></section>
+
+<section class="sc lab" id="try" data-k="lab"><div class="in"><div class="pk"><h2>소견을 누르면 나무가 답합니다</h2><p class="src" style="margin-top:12px">잎 하나가 희귀 폐질환 하나입니다. 고른 소견에 잘 맞는 잎일수록 크고 밝게 켜집니다.</p><div class="pre" id="pre"></div><div id="chips"></div></div>
+<div class="spin" id="spin"><p>끌면 돌아갑니다</p></div><div class="res" id="res" aria-live="polite"></div></div></section>
+
+<section class="lite round band" id="product" data-k="off"><div class="in"><h2 class="rv">진료 화면 하나로 끝냅니다</h2><p class="lead rv">병원 전산에서 환자를 고르면 분석부터 소견서 초안까지 한 자리에서 이어집니다. 시연 환경에서 한 건에 약 45초 걸립니다.</p>
+<div class="show"><figure class="f1"><img src="img/worklist.webp" width="1600" height="1000" alt="환자 목록 화면. 즉시 확인할 환자와 AI 분석 완료 환자가 위쪽에 나뉘어 있다"></figure><figure class="f2"><img src="img/knowledge.webp" width="1600" height="1000" alt="희귀질환 지식베이스 화면. 특발성 폐섬유증의 유병률, 증상 코드, 가이드라인이 보인다"></figure>
+<figure class="rep"><h3>소견서 초안</h3><b>림프관평활근종증(LAM) 의심</b><br>반복 자발 기흉, 운동 시 호흡곤란, VEGF-D 1,200 pg/mL<p style="margin:12px 0 0;font-weight:700">권고 검사</p><ul><li>흉부와 복부 고해상도 CT</li><li>신장 초음파</li><li>TSC1, TSC2 유전자 검사</li></ul></figure></div>
+<div class="caps"><div><h3>먼저 볼 환자가 위에</h3><p>급한 환자와 결과가 나온 환자를 자동으로 올려 둡니다.</p></div><div><h3>근거까지 한 번에</h3><p>질환별 증상 코드, 진료지침, 공식 자료를 바로 엽니다.</p></div><div><h3>고치고 서명은 의사가</h3><p>초안을 의사가 확인하고 고쳐야 기록으로 남습니다.</p></div></div>
+<p class="src" style="margin-top:34px">화면과 소견서의 환자는 모두 가상 환자입니다.</p></div></section>
+
+<section class="drk band" id="evidence"><div class="in">
+<div class="ev"><div><p class="num"><span data-n="0.773" data-d="3">0.773</span></p><h2 style="font-size:clamp(28px,3.2vw,44px)">X선 14개 소견 평균 AUROC</h2><p class="lead">학습에 쓰지 않은 시험 자료로 평가한 최종 모델 SooNet V8의 성능입니다. 흉수와 폐부종에서 가장 높습니다.</p></div>
+<div class="bars"><h3 style="margin-bottom:20px">성능이 높은 소견 (AUROC)</h3><div id="au"></div></div></div>
+<div class="ev"><div class="ring"><svg viewBox="60 50 640 590" role="img" aria-label="폐와 심장 영역을 분할한 그림"><g fill="#123a2a" stroke="#6fd0a6" stroke-width="5" id="seg"><path d="M330 150C300 90 240 80 195 130C130 205 85 330 78 450C74 540 90 600 120 615C170 625 250 590 310 560C335 545 335 500 333 450C331 380 345 330 345 280C345 230 342 180 330 150Z"/><path d="M430 150C460 90 520 80 565 130C630 205 675 330 682 450C686 540 670 600 640 615C590 625 520 595 470 565C450 550 470 520 462 490C452 455 425 440 418 400C412 350 416 230 430 150Z"/><path fill="#5c2a24" stroke="#ff9385" d="M372 330C420 310 470 350 492 420C512 490 490 545 430 560C380 568 345 530 342 470C340 410 345 350 372 330Z"/></g></svg></div>
+<div><h2>배경에 속지 않도록 폐와 심장만 봅니다</h2><p class="lead">판독하기 전에 분할 모델이 폐와 심장 영역을 먼저 찾습니다. 사람이 그린 정답과 겹치는 정도(Dice)입니다.</p><div class="two"><div><b>0.965</b><span>폐</span></div><div><b>0.929</b><span>심장</span></div><div><b style="color:var(--pink)">0.947</b><span>평균</span></div></div></div></div>
+<div class="ev"><div><h2>언어모델은 검사를 통과해야만 말할 수 있습니다</h2><p class="lead">환자에게 없는 증상, 목록에 없는 질환, 허용되지 않은 출처가 하나라도 나오면 그 답은 쓰지 않습니다.</p></div>
+<div class="bars"><div class="why" style="margin:0;grid-template-columns:minmax(0,1fr)"><div><h3>권위 출처 19건</h3><p>인용할 수 있는 출처를 미리 정하고 PubMed와 하나씩 대조했습니다.</p></div><div><h3>논문 번호 실존 확인</h3><p>소견서에 적힌 번호가 PubMed에 있는지 작성 뒤에 다시 조회합니다.</p></div><div><h3>실시간 의학 자료 4곳</h3><p>PubMed, PubCaseFinder, Monarch, ClinicalTrials.gov에서 증례와 임상시험을 가져옵니다.</p></div></div></div></div>
+</div></section>
+
+<section class="drk band" id="tech" style="padding-top:0"><div class="in"><h2>요청이 올 때만 깨어나는 AWS 구성</h2><p class="lead">외래는 낮에 몰립니다. 그래서 환자가 있을 때만 움직이는 서버리스로 짰고, 모두 서울 리전에 있습니다.</p>
+<div class="iso"><div class="stg" aria-hidden="true"><div class="w" id="iso"></div></div><div class="lys" id="lys"></div></div>
+<div class="why"><div><h3>단계 사이에는 접수 번호만</h3><p>환자 정보를 주고받지 않고 각 단계가 데이터베이스에서 필요한 것만 읽습니다.</p></div><div><h3>다섯 겹 보안</h3><p>망 분리, 자체 키 암호화, 호출 감사, 비밀번호 분리 보관, 상시 감시를 함께 씁니다.</p></div><div><h3>병원 전산 표준</h3><p>FHIR와 SMART on FHIR에 맞춰 병원 로그인 안에서 열리도록 만들었습니다.</p></div><div><h3>한 건에 약 280원</h3><p>단계별 사용량으로 추정한 분석 원가입니다.</p></div></div></div></section>
+
+<section class="lite band round" id="plan"><div class="in"><div class="ans"><div><h2 class="rv">1차 병원 의사가 왜 먼저 열어 볼까요</h2><p class="lead rv">확진하라고 만든 도구가 아닙니다. 첫 외래에서 가장 어려운 결정, 큰 병원에 보낼지와 무엇을 더 검사할지를 돕습니다.</p></div>
+<ul><li><b>새 장비가 필요 없습니다</b>이미 찍은 X선과 이미 한 혈액검사를 씁니다.</li><li><b>따로 열 필요가 없습니다</b>병원 전산 안에서 환자를 고르면 바로 시작합니다.</li><li><b>보내는 이유가 글로 남습니다</b>의뢰서에 붙일 근거와 권고 검사가 초안으로 나옵니다.</li></ul></div>
+<h2 style="margin-top:clamp(90px,10vw,150px);font-size:clamp(30px,3.6vw,50px)">네 갈래로 병원에 닿습니다</h2><div class="ch"><div><h3>전산 업체</h3><p>이미 쓰는 진료 화면 안에 기능으로 들어갑니다.</p></div><div><h3>병원 구독</h3><p>지역 거점 병원부터 월 정액이나 건당 요금으로 씁니다.</p></div><div><h3>공공 사업</h3><p>의료취약지 협진과 진단 보급 사업에 참여합니다.</p></div><div><h3>제약사 협력</h3><p>치료제가 있는 희귀질환 환자를 더 일찍 찾습니다.</p></div></div>
+<div class="road" id="road"><div><h3>첫 1년</h3><p>지방 병원에 시범 보급하고 의사 피드백과 임상 자료를 모읍니다.</p></div><div><h3>2년 차</h3><p>전산 업체와 연결하고 식약처 디지털의료기기 허가를 준비합니다.</p></div><div><h3>3년 차</h3><p>병원 구독을 시작하고 희귀질환 전문의가 적은 나라로 넓힙니다.</p></div></div></div></section>
+
+<section class="drk band" id="qna"><div class="in qg"><div><h2>자주 묻는 질문</h2><input class="find" id="qs" type="search" placeholder="질문이나 답에서 찾기" aria-label="질문 검색"><div class="tabs" id="qt" role="group" aria-label="분류"></div></div><div><div id="ql"></div><p id="qe" hidden>맞는 질문이 없습니다. 다른 낱말로 찾아보세요.</p></div></div></section>
+
+<section class="lite band" id="team"><div class="in"><h2 class="rv">다섯 명이 열 주 동안 만들었습니다</h2><p class="lead">AWS 바이오헬스케어 부트캠프, 성균관대학교 2기 2팀. 멘토 이희찬</p>
+<div class="ppl"><div><h3>박성수</h3><b>팀장, 화면과 데이터베이스</b><p>전체 구조 설계, 네 층 데이터베이스, 병원 전산 연동, 화면 개발</p></div><div><h3>허태웅</h3><b>영역 분할, 근거 검색, 인프라</b><p>폐와 심장 분할 모델, 소견서 근거 검색, Lambda와 CloudFront 구성</p></div><div><h3>배기태</h3><b>판독 모델, 증상 추출</b><p>SooNet 학습, 증상 코드 추출, 언어모델 검토 단계</p></div><div><h3>권미라</h3><b>희귀질환 지식베이스와 점수 엔진</b><p>323종 지식베이스, 우도비 계산 엔진, 검사 전처리</p></div><div><h3>양희인</h3><b>일반 폐질환 점수와 기준값</b><p>104종 지식베이스, 145개 검사 기준 범위, 한국어 증상 사전</p></div></div></div></section>
+
+<section class="sc end" data-k="end"><div class="in"><h2>숲에서 잎 하나를<br>찾아내는 일</h2><div class="btns"><a class="btn" href="https://d300v14l8u0wx7.cloudfront.net/?demo=1" target="_blank" rel="noopener">라이브 데모 열기</a><a class="btn sub" href="https://github.com/heotaewoong/aws_say2_project" target="_blank" rel="noopener">GitHub 저장소</a></div></div></section>
+</main>
+<footer><div class="in"><p><b>연구와 교육을 위한 시제품입니다.</b> 의료기기 허가 전이며 진단이나 치료의 단독 근거로 쓸 수 없습니다. 모든 결과는 담당 의사가 확인해야 합니다.</p><p>질환 정보: Orphadata, INSERM 1999 (CC BY 4.0), Human Phenotype Ontology. 3D: three.js, GSAP, Lenis<br>AWS SAY 2기 2팀, 성균관대학교, 2026</p></div></footer>
+<script src="kb.js"></script><script src="app.js"></script>
+</body></html>

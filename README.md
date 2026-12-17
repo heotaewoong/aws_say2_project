@@ -50,6 +50,10 @@
 
 *브라우저에서 바로 실행 · 설치 불필요 · AWS CloudFront 글로벌 배포*
 
+### 🌲 **[3D 소개 사이트 보기](https://portfolio-kappa-two-cwjjr0t5rs.vercel.app/soopul/)**
+
+[![Soo-Pul 3D 소개 사이트](4_soopul_intro_site/img/og.jpg)](https://portfolio-kappa-two-cwjjr0t5rs.vercel.app/soopul/)
+
 </div>
 
 ---
@@ -407,6 +411,8 @@ aws_say2_project/
 │
 ├── 📂 3_soonet_demo/                   # 🎮 독립형 랜딩 페이지 (단일 HTML)
 │   └── index.html                      #   브라우저에서 바로 실행
+│
+├── 📂 4_soopul_intro_site/              # 🌲 3D 소개 사이트 (three.js · GSAP)
 │
 ├── 📂 docs/images/                     # 📸 스크린샷 · Grad-CAM 이미지
 ├── 📄 README.md                        # ← 이 파일
